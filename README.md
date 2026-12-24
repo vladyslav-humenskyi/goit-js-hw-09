@@ -1,70 +1,81 @@
 # goit-js-hw-09
 
-Домашня робота №9 блоку **JavaScript** курсу GoIT: галерея зображень із
-модальним вікном і форма зворотного звʼязку, що зберігає введені дані в
-`localStorage`. Проєкт зібраний на [Vite](https://vite.dev/).
+Homework #9 for the **JavaScript** block of the GoIT course: an image gallery
+with a modal window and a feedback form that saves its input to `localStorage`.
+The project is built with [Vite](https://vite.dev/).
 
-Жива сторінка: <https://vladyslav-humenskyi.github.io/goit-js-hw-09/>
+Live page: <https://vladyslav-humenskyi.github.io/goit-js-hw-09/>
 
-## Сторінки
+## Pages
 
-### Головна — `src/index.html`
+### Home: `src/index.html`
 
-Навігація з посиланнями на галерею та форму.
+Navigation with links to the gallery and the form.
 
-### Галерея — `src/1-gallery.html`
+### Gallery: `src/1-gallery.html`
 
-- Розмітка девʼяти зображень створюється з масиву обʼєктів у
-  `src/js/1-gallery.js`.
-- Клік по мініатюрі відкриває велике зображення в модальному вікні бібліотеки
-  [GLightbox](https://github.com/biati-digital/glightbox). Гортання зациклене.
+- The markup for nine images is generated from an array of objects in
+  `src/js/1-gallery.js` and inserted into `ul.gallery` in one go.
+- Clicking a thumbnail opens the full-size image in a
+  [GLightbox](https://github.com/biati-digital/glightbox) modal window, with the
+  image description as a caption. Navigation loops around.
 
-### Форма — `src/2-form.html`
+### Form: `src/2-form.html`
 
-- Під час введення значення полів `email` і `message` (без пробілів по краях)
-  записуються в `localStorage` за ключем `feedback-form-state`.
-- Після перезавантаження сторінки збережені дані повертаються в поля.
-- Якщо під час надсилання хоча б одне поле порожнє, зʼявляється повідомлення
-  `Fill please all fields`.
-- Якщо обидва поля заповнені, дані виводяться в консоль, а форма і сховище
-  очищуються. На сервер нічого не надсилається.
+- As the user types, the `email` and `message` values (with leading and trailing
+  spaces trimmed) are saved to `localStorage` under the `feedback-form-state`
+  key.
+- After a page reload, the saved values are restored into the fields.
+- If at least one field is empty on submit, the alert `Fill please all fields`
+  is shown.
+- If both fields are filled in, the data is logged to the console, and the form
+  and storage are cleared. Nothing is sent to a server.
 
-## Запуск
+## Getting started
 
-Потрібен Node.js 20.19+ або 22.12+.
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
-npm install     # встановити залежності
-npm run dev     # дев-сервер, зазвичай http://localhost:5173
-npm run build   # продакшн-збірка в dist/
-npm run preview # локальний перегляд зібраної версії
+npm install     # install dependencies
+npm run dev     # dev server, usually http://localhost:5173
+npm run build   # production build into dist/
+npm run preview # preview the production build locally
 ```
 
-## Структура
+## Structure
 
 ```text
 src/
-├── index.html        # головна сторінка з навігацією
-├── 1-gallery.html    # сторінка галереї
-├── 2-form.html       # сторінка форми
+├── index.html        # home page with navigation
+├── 1-gallery.html    # gallery page
+├── 2-form.html       # form page
 ├── css/
-│   └── styles.css    # стилі всіх сторінок
+│   └── styles.css    # styles for all pages
 └── js/
-    ├── 1-gallery.js  # логіка галереї
-    └── 2-form.js     # логіка форми
+    ├── 1-gallery.js  # gallery logic
+    └── 2-form.js     # form logic
 ```
 
-Кожен `.html`-файл у корені `src/` автоматично потрапляє у збірку (див.
-`vite.config.js`).
+Every `.html` file in the root of `src/` is added to the build automatically
+(see `vite.config.js`).
 
-## Дизайн
+## Tech stack
 
-Стилі форми та її станів узято з
-[макета у Figma](https://www.figma.com/design/fdSDWW3WJ8iocI666vcE9n/HW-JavaScript--Copy-?node-id=3-992)
-(сторінка Homework 9). Шрифт Montserrat підключено через Google Fonts.
+- HTML5, CSS3
+- JavaScript (ES modules, DOM API, events, Web Storage API)
+- [Vite](https://vite.dev/) with `postcss-sort-media-queries`
+- [GLightbox](https://github.com/biati-digital/glightbox)
+- Prettier for code formatting
 
-## Деплой
+## Design
 
-Після кожного пушу в гілку `main` GitHub Actions
-(`.github/workflows/deploy.yml`) збирає проєкт і публікує його на GitHub Pages.
-Для цього в **Settings → Pages → Source** має бути обрано **GitHub Actions**.
+The form and its states are styled after the
+[Figma mockup](https://www.figma.com/design/fdSDWW3WJ8iocI666vcE9n/HW-JavaScript--Copy-?node-id=3-992)
+(Homework 9 page). The Montserrat font is loaded from Google Fonts.
+
+## Deployment
+
+On every push to the `main` branch, GitHub Actions
+(`.github/workflows/deploy.yml`) builds the project and publishes it to GitHub
+Pages. For this to work, **Settings → Pages → Source** must be set to **GitHub
+Actions**.
